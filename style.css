@@ -1663,3 +1663,12 @@ button {
   touch-action: manipulation;
   -webkit-tap-highlight-color: rgba(36, 89, 169, 0.2);
 }
+
+/* Transaction edit dialog */
+.edit-transaction-dialog { width: min(94vw, 520px); max-height: 90vh; overflow-y: auto; }
+.edit-transaction-form { max-height: none; overflow: visible; }
+.edit-transaction-form select, .edit-transaction-form input, .edit-transaction-form textarea { width: 100%; box-sizing: border-box; }
+.edit-transaction-form .full-button { margin-top: 10px; }
+.edit-transaction-form .edit-delete-action { margin-top: 18px; border-top: 1px solid #e5e7eb; }
+.edit-btn { border: 0; border-radius: 7px; padding: 7px 12px; background: #e8f0ff; color: #174ea6; font: inherit; font-weight: 600; cursor: pointer; }
+.edit-btn:hover { background: #d8e6ff; }
