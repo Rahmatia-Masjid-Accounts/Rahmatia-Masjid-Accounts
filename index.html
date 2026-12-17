@@ -31,6 +31,14 @@
 
   <!-- Main stylesheet -->
   <link rel="stylesheet" href="style.css?v=4">
+<style>
+  .pdf-download-area { margin: 0 auto 28px; text-align: center; }
+  .pdf-download-btn { min-height: 48px; padding: 12px 22px; font-size: 15px; }
+  .pdf-download-area p { margin: 8px 0 0; color: #64748b; font-size: 12px; }
+  @media (max-width: 560px) {
+    .pdf-download-btn { width: 100%; font-size: 13px; }
+  }
+</style>
 </head>
 
 <body>
@@ -330,6 +338,14 @@
         </section>
       </section>
 
+      <div class="pdf-download-area">
+        <button id="downloadPDFBtn" class="btn btn-primary pdf-download-btn" type="button">
+          ⬇ আয়-ব্যয়ের পূর্ণাঙ্গ PDF ডাউনলোড
+        </button>
+        <p>মাহফিলের আয়-ব্যয়ের পূর্ণাঙ্গ হিসাব এক ফাইলে সংরক্ষণ করুন।</p>
+      </div>
+
+  
   <!-- ================= COUNTDOWN STYLES ================= -->
   <style>
     #rm-countdown {
@@ -576,7 +592,7 @@
     <div class="footer-bottom">© ২০২৬ Rahmatia Masjid Accounts. সর্বস্বত্ব সংরক্ষিত।</div>
   </footer>
 
-  <script type="module" src="app.js?v=18"></script>
+  <script type="module" src="app.js?v=19"></script>
 
 </body>
 </html>
