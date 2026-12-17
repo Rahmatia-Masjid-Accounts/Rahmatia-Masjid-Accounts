@@ -538,6 +538,31 @@
     </form>
   </dialog>
 
+  <!-- ================= EDIT TRANSACTION DIALOG ================= -->
+  <dialog id="editTransactionDialog" class="login-dialog edit-transaction-dialog">
+    <form id="editTransactionForm" class="login-form edit-transaction-form">
+      <button class="dialog-close" id="editCloseBtn" type="button" aria-label="বন্ধ করুন">×</button>
+      <div class="login-symbol" aria-hidden="true">✎</div>
+      <h2>হিসাব ইডিট করুন</h2>
+      <p>প্রয়োজনীয় তথ্য পরিবর্তন করে আপডেট করুন।</p>
+      <label for="editType">হিসাবের ধরন *</label>
+      <select id="editType" required><option value="income">আয় / অনুদান</option><option value="expense">ব্যয় / খরচ</option></select>
+      <label for="editAmount">টাকার পরিমাণ (৳) *</label>
+      <input id="editAmount" type="number" min="0.01" step="0.01" required>
+      <label for="editPerson">দাতা / প্রাপক / প্রতিষ্ঠানের নাম</label>
+      <input id="editPerson" type="text" maxlength="150">
+      <label for="editDate">তারিখ *</label>
+      <input id="editDate" type="date" required>
+      <label for="editCategory">বিভাগ *</label>
+      <select id="editCategory" required></select>
+      <label for="editDescription">বিবরণ *</label>
+      <textarea id="editDescription" rows="3" maxlength="500" required></textarea>
+      <button id="editSaveBtn" class="btn btn-primary full-button" type="submit">পরিবর্তন সংরক্ষণ করুন</button>
+      <button id="editCancelBtn" class="btn btn-outline full-button" type="button">বাতিল</button>
+      <button id="editDeleteBtn" class="btn btn-danger-outline full-button edit-delete-action" type="button">মুছুন</button>
+    </form>
+  </dialog>
+
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -551,7 +576,7 @@
     <div class="footer-bottom">© ২০২৬ Rahmatia Masjid Accounts. সর্বস্বত্ব সংরক্ষিত।</div>
   </footer>
 
-  <script type="module" src="app.js?v=17"></script>
+  <script type="module" src="app.js?v=18"></script>
 
 </body>
 </html>
