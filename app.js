@@ -1102,8 +1102,152 @@ $("editDeleteBtn")?.addEventListener("click", async () => {
   }
 });
 
+
 // ========================================
-// 18. AUTH STATE
+// 18. DOWNLOAD FINANCIAL REPORT AS PDF
+// ========================================
+
+function buildReportRows(items) {
+  if (!items.length) {
+    return '<tr><td colspan="2" class="empty">কোনো হিসাব পাওয়া যায়নি</td></tr>';
+  }
+
+  return items.map(item => {
+    const name = String(item.person || "নাম উল্লেখ নেই");
+    return `<tr><td>${escapeHTML(name)}</td><td class="amount">৳ ${formatNumber(getAmount(item))}</td></tr>`;
+  }).join("");
+}
+
+function buildReportSection(title, items) {
+  return `
+    <section class="report-section">
+      <h2>${escapeHTML(title)}</h2>
+      <table>
+        <thead><tr><th>নাম</th><th>টাকার পরিমাণ</th></tr></thead>
+        <tbody>${buildReportRows(items)}</tbody>
+      </table>
+    </section>
+  `;
+}
+
+function downloadFinancialPDF() {
+  const reportWindow = window.open("", "_blank");
+
+  if (!reportWindow) {
+    showMessage("পিডিএফ তৈরির পেজ খোলা যায়নি। ব্রাউজারের Pop-up অনুমতি চালু করে আবার চেষ্টা করুন।");
+    return;
+  }
+
+  const incomeTransactions = transactions.filter(item => item.type === "income");
+  const expenseTransactions = transactions.filter(item => item.type === "expense");
+
+  const receiptItems = incomeTransactions.filter(item =>
+    getIncomeDisplayCategory(item) === "রশিদ বাবদ কালেকশন"
+  );
+  const villageItems = incomeTransactions.filter(item =>
+    getIncomeDisplayCategory(item) === "গ্রাম কালেকশন"
+  );
+  const otherItems = incomeTransactions.filter(item =>
+    getIncomeDisplayCategory(item) === "অন্যান্য কালেকশন"
+  );
+
+  const reportHTML = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মাহফিলের আয়-ব্যয়ের হিসাব</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; color: #172033; font-family: "Hind Siliguri", sans-serif; }
+  .report { max-width: 850px; margin: 0 auto; }
+  header { text-align: center; padding-bottom: 18px; border-bottom: 2px solid #172f55; margin-bottom: 22px; }
+  header h1 { margin: 0 0 5px; font-size: 25px; }
+  header h2 { margin: 0; font-size: 20px; font-weight: 600; }
+  .report-section { margin: 18px 0 24px; break-inside: avoid; }
+  .report-section h2 { margin: 0 0 9px; padding: 7px 11px; background: #edf3fb; border-left: 4px solid #1d4f91; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 7px 10px; border: 1px solid #cbd5e1; text-align: left; font-size: 14px; }
+  th { background: #f4f6f9; font-weight: 700; }
+  .amount { width: 32%; text-align: right; white-space: nowrap; }
+  .empty { text-align: center; color: #64748b; }
+  .signatures { display: flex; justify-content: space-between; gap: 35px; margin-top: 54px; break-inside: avoid; }
+  .signature { width: 48%; font-size: 14px; line-height: 1.7; }
+  .signature.right { text-align: right; }
+  .signature strong { display: block; font-size: 16px; }
+  .signature .role { display: block; }
+  .developer { margin-top: 35px; padding-top: 10px; border-top: 1px solid #cbd5e1; text-align: center; font-size: 12px; color: #475569; }
+  .print-note { margin: 18px auto; text-align: center; }
+  .print-note button { padding: 10px 20px; border: 0; border-radius: 7px; background: #174ea6; color: white; font: inherit; font-weight: 600; }
+  @page { size: A4; margin: 15mm; }
+  @media print {
+    body { padding: 0; }
+    .print-note { display: none; }
+    header { break-after: avoid; }
+  }
+  @media (max-width: 560px) {
+    body { padding: 15px; }
+    header h1 { font-size: 21px; }
+    header h2 { font-size: 18px; }
+    .signatures { gap: 14px; }
+    .signature { font-size: 12px; }
+    .signature strong { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="report">
+  <header>
+    <h1>দক্ষিণ কূর্শা ডাঙ্গাপাড়া রহমাতিয়া জামে মসজিদ</h1>
+    <h2>৪র্থ ঐতিহাসিক তাফসিরুল কুরআন মাহফিল ২০২৬</h2>
+  </header>
+
+  <h2>আয়ের হিসাব</h2>
+  ${buildReportSection("রশিদ বাবদ কালেকশন", receiptItems)}
+  ${buildReportSection("গ্রাম কালেকশন", villageItems)}
+  ${buildReportSection("অন্যান্য কালেকশন", otherItems)}
+
+  ${buildReportSection("ব্যয়ের হিসাব", expenseTransactions)}
+
+  <div class="signatures">
+    <div class="signature">
+      <strong>হিসাব সংকলন ও সংরক্ষণে,</strong>
+      <strong>রাশেদুল ইসলাম</strong>
+      <span class="role">ইমাম ও খতিব, অত্র মসজিদ</span>
+    </div>
+    <div class="signature right">
+      <strong>ধন্যবাদান্তে,</strong>
+      <strong>জনাব নূর আমীন সরকার</strong>
+      <span class="role">সভাপতি, মাহফিল এন্তেজামিয়া কমিটি</span>
+    </div>
+  </div>
+
+  <div class="developer">ওয়েবসাইট ডেভেলপমেন্ট — মোঃ ইমরান হাসান সরকার</div>
+</div>
+<div class="print-note">
+  <button onclick="window.print()">পিডিএফ সংরক্ষণ / ডাউনলোড করুন</button>
+  <p>প্রিন্ট অপশন থেকে “Save as PDF” নির্বাচন করুন।</p>
+</div>
+<script>
+  window.addEventListener("load", () => {
+    setTimeout(() => window.print(), 700);
+  });
+</script>
+</body>
+</html>`;
+
+  reportWindow.document.open();
+  reportWindow.document.write(reportHTML);
+  reportWindow.document.close();
+}
+
+$("downloadPDFBtn")?.addEventListener("click", downloadFinancialPDF);
+
+// ========================================
+// 19. AUTH STATE
 // ========================================
 
 onAuthStateChanged(auth, async user => {
@@ -1148,7 +1292,7 @@ onAuthStateChanged(auth, async user => {
 });
 
 // ========================================
-// 19. INITIALIZATION
+// 20. INITIALIZATION
 // ========================================
 
 updateCategoryOptions();
