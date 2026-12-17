@@ -13,6 +13,7 @@ import {
   addDoc,
   setDoc,
   deleteDoc,
+  updateDoc,
   doc,
   getDoc,
   onSnapshot,
@@ -547,10 +548,10 @@ function renderIncomeDetails(containerId, items) {
       </span>
 
       ${isAdmin ? `<button
-        class="delete-btn income-detail-delete"
+        class="edit-btn"
         data-id="${escapeHTML(item.id)}"
         type="button"
-        aria-label="এই হিসাব মুছুন">মুছুন</button>` : ""}
+        aria-label="এই হিসাব সম্পাদনা করুন">ইডিট</button>` : ""}
 
     </div>
   `).join("");
@@ -803,10 +804,10 @@ function renderTransactions() {
                       isAdmin
                         ? `<td>
                             <button
-                              class="delete-btn"
+                              class="edit-btn"
                               data-id="${escapeHTML(item.id)}"
                               type="button">
-                              মুছুন
+                              ইডিট
                             </button>
                           </td>`
                         : ""
@@ -861,10 +862,10 @@ function renderTransactions() {
             isAdmin
               ? `<td>
                   <button
-                    class="delete-btn"
+                    class="edit-btn"
                     data-id="${escapeHTML(item.id)}"
                     type="button">
-                    মুছুন
+                    ইডিট
                   </button>
                 </td>`
               : ""
@@ -988,42 +989,115 @@ $("transactionForm")?.addEventListener(
 );
 
 // ========================================
-// 17. DELETE TRANSACTION
+// 17. EDIT / DELETE TRANSACTION
 // ========================================
 
-document.addEventListener("click", async event => {
-  const button = event.target.closest?.(".delete-btn");
+let editingTransactionId = null;
 
-  if (!button) return;
+function closeEditDialog() {
+  $("editTransactionDialog")?.close();
+  $("editTransactionForm")?.reset();
+  editingTransactionId = null;
+}
 
+function updateEditCategoryOptions(selectedCategory = "") {
+  const type = $("editType")?.value || "income";
+  const select = $("editCategory");
+  if (!select) return;
+  const categories = type === "income" ? incomeCategories : expenseCategories;
+  select.innerHTML = categories.map(category =>
+    `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+  ).join("");
+  if (selectedCategory && !categories.includes(selectedCategory)) {
+    const option = document.createElement("option");
+    option.value = selectedCategory;
+    option.textContent = selectedCategory;
+    select.appendChild(option);
+  }
+  select.value = selectedCategory || categories[0];
+}
+
+function openEditDialog(id) {
   if (!isAdmin || !currentUser) {
+    showMessage("শুধু অ্যাডমিন হিসাব সম্পাদনা করতে পারবেন।");
+    return;
+  }
+  const item = transactions.find(transaction => transaction.id === id);
+  if (!item) {
+    showMessage("হিসাবটি পাওয়া যায়নি। আবার চেষ্টা করুন।");
+    return;
+  }
+  editingTransactionId = id;
+  $("editType").value = item.type || "income";
+  $("editAmount").value = getAmount(item);
+  $("editPerson").value = item.person || "";
+  $("editDate").value = item.date || "";
+  updateEditCategoryOptions(item.category || getCategory(item));
+  $("editDescription").value = item.description || "";
+  $("editTransactionDialog")?.showModal();
+}
+
+$("editType")?.addEventListener("change", () => updateEditCategoryOptions());
+$("editCloseBtn")?.addEventListener("click", closeEditDialog);
+$("editCancelBtn")?.addEventListener("click", closeEditDialog);
+
+document.addEventListener("click", event => {
+  const button = event.target.closest?.(".edit-btn");
+  if (button) openEditDialog(button.dataset.id);
+});
+
+$("editTransactionForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!isAdmin || !currentUser || !editingTransactionId) {
+    showMessage("শুধু অনুমোদিত অ্যাডমিন হিসাব আপডেট করতে পারবেন।");
+    return;
+  }
+  const type = $("editType").value;
+  const amount = Number($("editAmount").value);
+  const date = $("editDate").value;
+  const category = $("editCategory").value;
+  const description = $("editDescription").value.trim();
+  const person = $("editPerson").value.trim();
+  if (!["income", "expense"].includes(type) || !Number.isFinite(amount) || amount <= 0 || !date || !category || !description) {
+    showMessage("সব প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।");
+    return;
+  }
+  const button = $("editSaveBtn");
+  button.disabled = true;
+  button.textContent = "আপডেট হচ্ছে...";
+  try {
+    await updateDoc(doc(db, "transactions", editingTransactionId), {
+      type, amount, person, date, category, description,
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser.uid
+    });
+    closeEditDialog();
+    showMessage("হিসাব সফলভাবে আপডেট হয়েছে।");
+  } catch (error) {
+    console.error("UPDATE TRANSACTION ERROR:", error);
+    showMessage("হিসাব আপডেট করা যায়নি: " + (error.code || error.message));
+  } finally {
+    button.disabled = false;
+    button.textContent = "পরিবর্তন সংরক্ষণ করুন";
+  }
+});
+
+$("editDeleteBtn")?.addEventListener("click", async () => {
+  if (!isAdmin || !currentUser || !editingTransactionId) {
     showMessage("শুধু অ্যাডমিন হিসাব মুছতে পারবেন।");
     return;
   }
-
-  const id = button.dataset.id;
-
-  if (!id) return;
-
-  if (!confirm("আপনি কি এই হিসাবটি মুছে ফেলতে চান?")) {
-    return;
-  }
-
+  if (!confirm("আপনি কি এই হিসাবটি স্থায়ীভাবে মুছে ফেলতে চান?")) return;
+  const button = $("editDeleteBtn");
   button.disabled = true;
-
   try {
-    await deleteDoc(doc(db, "transactions", id));
-
+    await deleteDoc(doc(db, "transactions", editingTransactionId));
+    closeEditDialog();
     showMessage("হিসাব সফলভাবে মুছে ফেলা হয়েছে।");
-
   } catch (error) {
     console.error("DELETE ERROR:", error);
-
-    showMessage(
-      "হিসাব মুছে ফেলা যায়নি: " +
-      (error.code || error.message)
-    );
-
+    showMessage("হিসাব মুছে ফেলা যায়নি: " + (error.code || error.message));
+  } finally {
     button.disabled = false;
   }
 });
