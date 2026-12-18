@@ -1151,6 +1151,15 @@ function downloadFinancialPDF() {
     getIncomeDisplayCategory(item) === "অন্যান্য কালেকশন"
   );
 
+  // PDF summary totals are calculated from the same live Firestore transactions.
+  const totalIncome = incomeTransactions.reduce(
+    (sum, item) => sum + getAmount(item), 0
+  );
+  const totalExpense = expenseTransactions.reduce(
+    (sum, item) => sum + getAmount(item), 0
+  );
+  const remainingBalance = totalIncome - totalExpense;
+
   const reportHTML = `<!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -1174,6 +1183,10 @@ function downloadFinancialPDF() {
   th { background: #f4f6f9; font-weight: 700; }
   .amount { width: 32%; text-align: right; white-space: nowrap; }
   .empty { text-align: center; color: #64748b; }
+  .totals-section { break-inside: avoid; margin-top: 26px; }
+  .totals-table th { width: 68%; }
+  .totals-table td { font-weight: 700; }
+  .balance-row th, .balance-row td { background: #edf3fb; font-size: 15px; }
   .signatures { display: flex; justify-content: space-between; gap: 35px; margin-top: 54px; break-inside: avoid; }
   .signature { width: 48%; font-size: 14px; line-height: 1.7; }
   .signature.right { text-align: right; }
@@ -1211,6 +1224,17 @@ function downloadFinancialPDF() {
   ${buildReportSection("অন্যান্য কালেকশন", otherItems)}
 
   ${buildReportSection("ব্যয়ের হিসাব", expenseTransactions)}
+
+  <section class="report-section totals-section">
+    <h2>সর্বমোট আয়-ব্যয়ের সারসংক্ষেপ</h2>
+    <table class="totals-table">
+      <tbody>
+        <tr><th>সর্বমোট আয়</th><td class="amount">৳ ${formatNumber(totalIncome)}</td></tr>
+        <tr><th>সর্বমোট ব্যয়</th><td class="amount">৳ ${formatNumber(totalExpense)}</td></tr>
+        <tr class="balance-row"><th>অবশিষ্ট ব্যালেন্স</th><td class="amount">৳ ${formatNumber(remainingBalance)}</td></tr>
+      </tbody>
+    </table>
+  </section>
 
   <div class="signatures">
     <div class="signature">
