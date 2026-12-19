@@ -522,7 +522,7 @@
           const target = new Date("2026-12-28T00:00:00+06:00").getTime();
           const eventDate = "2026-12-28";
           const $ = id => root.querySelector("#" + id);
-          const bn = value => String(value).padStart(2, "0").replace(/\\d/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+          const bn = value => String(value).padStart(2, "0").replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
 
           function dhakaDateKey() {
             const parts = new Intl.DateTimeFormat("en-CA", {
