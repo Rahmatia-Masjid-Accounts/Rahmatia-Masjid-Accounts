@@ -334,24 +334,35 @@
 
 
 
-      <!-- MAHFIL COUNTDOWN -->
+      <!-- PREMIUM MAHFIL COUNTDOWN -->
       <section class="container">
         <section id="rm-countdown" aria-label="মাহফিল কাউন্টডাউন">
-          <div class="rmc-header">
-            <span class="rmc-icon" aria-hidden="true">◷</span>
-            <div>
-              <h3>মাহফিল কাউন্টডাউন</h3>
-              <p>৪র্থ তাফসিরুল কুরআন মাহফিল</p>
+          <div class="rmc-pattern" aria-hidden="true"></div>
+          <div class="rmc-content">
+            <div class="rmc-topline"><span>﷽</span><span class="rmc-topline-label">বিশেষ আয়োজন • ২০২৬</span></div>
+            <div class="rmc-emblem" aria-hidden="true">☪</div>
+            <p class="rmc-eyebrow">আসন্ন দ্বীনি মাহফিল</p>
+            <h3>৪র্থ ঐতিহাসিক তাফসিরুল কুরআন মাহফিল</h3>
+            <p class="rmc-venue">দক্ষিণ কূর্শা ডাঙ্গাপাড়া রহমাতিয়া জামে মসজিদ মাঠ</p>
+            <div class="rmc-divider" aria-hidden="true"><span>✦</span></div>
+            <p class="rmc-date">২৮ ডিসেম্বর ২০২৬ <span>•</span> সোমবার</p>
+
+            <div class="rmc-countdown-view" id="rmc-countdown-view">
+              <p class="rmc-count-label">মাহফিল শুরু হতে বাকি</p>
+              <div class="rmc-timer">
+                <div class="rmc-unit"><strong id="rmc-days">০০</strong><span>দিন</span></div>
+                <div class="rmc-unit"><strong id="rmc-hours">০০</strong><span>ঘণ্টা</span></div>
+                <div class="rmc-unit"><strong id="rmc-minutes">০০</strong><span>মিনিট</span></div>
+                <div class="rmc-unit"><strong id="rmc-seconds">০০</strong><span>সেকেন্ড</span></div>
+              </div>
             </div>
-          </div>
-          <div class="rmc-timer">
-            <div class="rmc-unit"><strong id="rmc-days">০০</strong><span>দিন</span></div>
-            <div class="rmc-unit"><strong id="rmc-hours">০০</strong><span>ঘণ্টা</span></div>
-            <div class="rmc-unit"><strong id="rmc-minutes">০০</strong><span>মিনিট</span></div>
-            <div class="rmc-unit"><strong id="rmc-seconds">০০</strong><span>সেকেন্ড</span></div>
-          </div>
-          <div class="rmc-footer" id="rmc-message" aria-live="polite">
-            মাহফিলের আর কত দিন বাকি
+
+            <div class="rmc-status" id="rmc-status" hidden aria-live="polite">
+              <span class="rmc-status-symbol" id="rmc-status-symbol" aria-hidden="true">✦</span>
+              <strong id="rmc-status-title"></strong>
+              <p id="rmc-status-text"></p>
+            </div>
+            <div class="rmc-bottom"><span>۞</span> দ্বীনের আলোয় আলোকিত হোক আমাদের জীবন <span>۞</span></div>
           </div>
         </section>
       </section>
@@ -363,188 +374,214 @@
         <p>মাহফিলের আয়-ব্যয়ের পূর্ণাঙ্গ হিসাব এক ফাইলে সংরক্ষণ করুন।</p>
       </div>
 
-  
-  <!-- ================= COUNTDOWN STYLES ================= -->
-  <style>
-    #rm-countdown {
-      --rmc-primary: #2563eb;
-      --rmc-text: #1f2937;
-      --rmc-muted: #64748b;
-      --rmc-border: #e2e8f0;
-
-      box-sizing: border-box;
-      width: 100%;
-      margin: 24px auto;
-      padding: 20px;
-      border: 1px solid var(--rmc-border);
-      border-radius: 14px;
-      background: #fff;
-      color: var(--rmc-text);
-      font-family: inherit;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, .05);
-    }
-
-    #rm-countdown * {
-      box-sizing: border-box;
-    }
-
-    #rm-countdown .rmc-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    #rm-countdown .rmc-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      background: #eff6ff;
-      color: var(--rmc-primary);
-      font-size: 27px;
-    }
-
-    #rm-countdown .rmc-header h3 {
-      margin: 0 0 5px;
-      color: var(--rmc-text);
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    #rm-countdown .rmc-header p {
-      margin: 0;
-      color: var(--rmc-muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    #rm-countdown .rmc-timer {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    #rm-countdown .rmc-unit {
-      min-width: 0;
-      padding: 16px 3px 12px;
-      text-align: center;
-      border: 1px solid #dbeafe;
-      border-radius: 11px;
-      background: #f8fafc;
-    }
-
-    #rm-countdown .rmc-unit strong {
-      display: block;
-      color: var(--rmc-primary);
-      font-size: clamp(23px, 5vw, 34px);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.4;
-    }
-
-    #rm-countdown .rmc-unit span {
-      display: block;
-      margin-top: 5px;
-      color: var(--rmc-muted);
-      font-size: 12px;
-    }
-
-    #rm-countdown .rmc-footer {
-      margin-top: 17px;
-      padding: 11px 12px;
-      border-radius: 9px;
-      background: #f0fdf4;
-      color: #15803d;
-      font-size: 13px;
-      text-align: center;
-      line-height: 1.8;
-    }
-
-    @media (max-width: 380px) {
-      #rm-countdown {
-        padding: 14px;
-      }
-
-      #rm-countdown .rmc-timer {
-        gap: 6px;
-      }
-
-      #rm-countdown .rmc-unit {
-        padding: 12px 2px 10px;
-      }
-
-      #rm-countdown .rmc-unit span {
-        font-size: 11px;
-      }
-    }
-  </style>
-
-
-
-  <!-- ================= COUNTDOWN SCRIPT ================= -->
-  <script>
-    (function () {
-      const root = document.getElementById("rm-countdown");
-      if (!root || root.dataset.initialized) return;
-
-      root.dataset.initialized = "true";
-
-      // মাহফিলের তারিখ: ২৮ ডিসেম্বর ২০২৬, বাংলাদেশ সময়
-      const target = new Date("2026-12-28T00:00:00+06:00").getTime();
-
-      const el = id => root.querySelector("#" + id);
-
-      const bn = number =>
-        String(number).padStart(2, "0").replace(/\d/g, digit =>
-          "০১২৩৪৫৬৭৮৯"[Number(digit)]
-        );
-
-      function updateCountdown() {
-        let remaining = target - Date.now();
-
-        if (remaining <= 0) {
-          ["rmc-days", "rmc-hours", "rmc-minutes", "rmc-seconds"]
-            .forEach(id => {
-              el(id).textContent = "০০";
-            });
-
-          el("rmc-message").textContent =
-            "মাহফিলের নির্ধারিত তারিখ এসে গেছে।";
-
-          return false;
+      <!-- PREMIUM ISLAMIC COUNTDOWN STYLES -->
+      <style>
+        #rm-countdown {
+          --rmc-gold: #e8c77a;
+          --rmc-gold-light: #f8e9bd;
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          box-sizing: border-box;
+          width: 100%;
+          margin: 28px auto;
+          padding: 2px;
+          border: 1px solid rgba(232,199,122,.8);
+          border-radius: 26px;
+          background: linear-gradient(135deg,#f8e9bd,#a8792c,#f5dda0,#98702e);
+          box-shadow: 0 18px 48px rgba(8,43,34,.19), 0 4px 12px rgba(8,43,34,.1);
+          font-family: inherit;
         }
-
-        const days = Math.floor(remaining / 86400000);
-        remaining %= 86400000;
-
-        const hours = Math.floor(remaining / 3600000);
-        remaining %= 3600000;
-
-        const minutes = Math.floor(remaining / 60000);
-        const seconds = Math.floor((remaining % 60000) / 1000);
-
-        el("rmc-days").textContent = bn(days);
-        el("rmc-hours").textContent = bn(hours);
-        el("rmc-minutes").textContent = bn(minutes);
-        el("rmc-seconds").textContent = bn(seconds);
-
-        return true;
-      }
-
-      updateCountdown();
-
-      const timer = setInterval(() => {
-        if (!updateCountdown()) {
-          clearInterval(timer);
+        #rm-countdown * { box-sizing: border-box; }
+        #rm-countdown .rmc-pattern {
+          position: absolute; inset: 2px; z-index: -1; border-radius: 24px;
+          opacity: .15; pointer-events: none;
+          background-image: repeating-linear-gradient(45deg,transparent 0 16px,rgba(238,211,145,.32) 16px 17px,transparent 17px 33px),
+            repeating-linear-gradient(-45deg,transparent 0 16px,rgba(238,211,145,.25) 16px 17px,transparent 17px 33px);
         }
-      }, 1000);
-    })();
-  </script>
+        #rm-countdown .rmc-content {
+          position: relative; overflow: hidden; padding: 26px 24px 22px;
+          border-radius: 24px; text-align: center; color: #fff9e9;
+          background: radial-gradient(ellipse at 50% 0%,rgba(31,112,82,.72),transparent 48%),
+            linear-gradient(145deg,#092e27 0%,#064638 54%,#082c29 100%);
+        }
+        #rm-countdown .rmc-content::before,
+        #rm-countdown .rmc-content::after {
+          content: "۞"; position: absolute; color: rgba(238,211,145,.16);
+          font-size: 112px; line-height: 1; pointer-events: none;
+        }
+        #rm-countdown .rmc-content::before { left: -28px; top: 75px; }
+        #rm-countdown .rmc-content::after { right: -28px; bottom: 55px; }
+        #rm-countdown .rmc-topline {
+          display: flex; justify-content: space-between; align-items: center;
+          color: var(--rmc-gold-light); font-size: 15px;
+        }
+        #rm-countdown .rmc-topline > span:first-child { font-size: 24px; }
+        #rm-countdown .rmc-topline-label { font-size: 11px; letter-spacing: 1.4px; }
+        #rm-countdown .rmc-emblem {
+          display: grid; place-items: center; width: 58px; height: 58px;
+          margin: 16px auto 8px; border: 1px solid rgba(248,233,189,.72);
+          border-radius: 50%; color: var(--rmc-gold-light);
+          background: rgba(255,255,255,.055); font-size: 31px;
+          box-shadow: 0 0 0 6px rgba(232,199,122,.07), inset 0 0 18px rgba(232,199,122,.08);
+        }
+        #rm-countdown .rmc-eyebrow {
+          margin: 8px 0 4px; color: var(--rmc-gold); font-size: 13px;
+          letter-spacing: 1px; font-weight: 600;
+        }
+        #rm-countdown h3 {
+          margin: 0 auto; max-width: 650px; color: #fff8e8;
+          font-size: clamp(21px,4vw,30px); line-height: 1.5; font-weight: 700;
+          text-shadow: 0 2px 12px rgba(0,0,0,.2);
+        }
+        #rm-countdown .rmc-venue {
+          margin: 7px 0 0; color: #d5e6d9; font-size: 13px; line-height: 1.8;
+        }
+        #rm-countdown .rmc-divider {
+          display: flex; align-items: center; gap: 12px; width: min(280px,75%);
+          margin: 15px auto 9px; color: var(--rmc-gold); font-size: 14px;
+        }
+        #rm-countdown .rmc-divider::before,
+        #rm-countdown .rmc-divider::after {
+          content: ""; height: 1px; flex: 1;
+          background: linear-gradient(90deg,transparent,var(--rmc-gold),transparent);
+        }
+        #rm-countdown .rmc-date {
+          margin: 0 0 16px; color: var(--rmc-gold-light);
+          font-size: 15px; font-weight: 700; letter-spacing: .3px;
+        }
+        #rm-countdown .rmc-date span { padding: 0 5px; color: var(--rmc-gold); }
+        #rm-countdown .rmc-count-label {
+          margin: 0 0 12px; color: #dcebe1; font-size: 13px;
+        }
+        #rm-countdown .rmc-timer {
+          display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+          gap: 10px; max-width: 590px; margin: 0 auto;
+        }
+        #rm-countdown .rmc-unit {
+          min-width: 0; padding: 14px 5px 11px;
+          border: 1px solid rgba(248,233,189,.42); border-radius: 14px;
+          background: linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+          backdrop-filter: blur(5px);
+        }
+        #rm-countdown .rmc-unit strong {
+          display: block; color: #ffe6a5; font-size: clamp(25px,6vw,38px);
+          font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.3;
+          text-shadow: 0 2px 12px rgba(0,0,0,.22);
+        }
+        #rm-countdown .rmc-unit span {
+          display: block; margin-top: 5px; color: #d7e6da; font-size: 12px;
+        }
+        #rm-countdown .rmc-status {
+          max-width: 560px; margin: 5px auto 0; padding: 19px 14px 17px;
+          border: 1px solid rgba(248,233,189,.65); border-radius: 17px;
+          background: linear-gradient(135deg,rgba(255,255,255,.14),rgba(232,199,122,.12));
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+        }
+        #rm-countdown .rmc-status[hidden] { display: none !important; }
+        #rm-countdown .rmc-status-symbol { display: block; color: #ffe5a0; font-size: 29px; }
+        #rm-countdown .rmc-status strong {
+          display: block; margin-top: 4px; color: #ffe7ad;
+          font-size: clamp(25px,6vw,36px); line-height: 1.4;
+        }
+        #rm-countdown .rmc-status p {
+          margin: 5px 0 0; color: #e0eee3; font-size: 14px; line-height: 1.8;
+        }
+        #rm-countdown.rmc-today .rmc-content {
+          background: radial-gradient(ellipse at 50% 10%,rgba(159,112,39,.42),transparent 52%),
+            linear-gradient(145deg,#063d30,#075a40 52%,#07352d);
+        }
+        #rm-countdown.rmc-finished .rmc-content {
+          background: radial-gradient(ellipse at 50% 0%,rgba(101,117,138,.3),transparent 50%),
+            linear-gradient(145deg,#172d32,#253d3d 55%,#142b30);
+        }
+        #rm-countdown .rmc-bottom {
+          margin-top: 18px; color: #c7d9cb; font-size: 11px; letter-spacing: .2px;
+        }
+        #rm-countdown .rmc-bottom span { padding: 0 5px; color: var(--rmc-gold); }
+        @media (max-width: 480px) {
+          #rm-countdown { margin: 20px auto; border-radius: 21px; }
+          #rm-countdown .rmc-content { padding: 20px 13px 17px; border-radius: 19px; }
+          #rm-countdown .rmc-timer { gap: 6px; }
+          #rm-countdown .rmc-unit { padding: 13px 2px 10px; border-radius: 11px; }
+          #rm-countdown .rmc-unit span { font-size: 11px; }
+          #rm-countdown .rmc-venue { font-size: 11px; }
+          #rm-countdown .rmc-date { font-size: 13px; }
+          #rm-countdown .rmc-bottom { font-size: 10px; }
+        }
+      </style>
+
+      <!-- BANGLADESH-TIME COUNTDOWN STATE -->
+      <script>
+        (function () {
+          const root = document.getElementById("rm-countdown");
+          if (!root || root.dataset.initialized) return;
+          root.dataset.initialized = "true";
+
+          const target = new Date("2026-12-28T00:00:00+06:00").getTime();
+          const eventDate = "2026-12-28";
+          const $ = id => root.querySelector("#" + id);
+          const bn = value => String(value).padStart(2, "0").replace(/\\d/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+
+          function dhakaDateKey() {
+            const parts = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit"
+            }).formatToParts(new Date());
+            const part = type => parts.find(item => item.type === type).value;
+            return part("year") + "-" + part("month") + "-" + part("day");
+          }
+
+          function showStatus(kind, title, message) {
+            $("rmc-countdown-view").hidden = true;
+            $("rmc-status").hidden = false;
+            $("rmc-status-title").textContent = title;
+            $("rmc-status-text").textContent = message;
+            root.classList.remove("rmc-today", "rmc-finished");
+            root.classList.add(kind);
+          }
+
+          function updateCountdown() {
+            const today = dhakaDateKey();
+
+            if (today === eventDate) {
+              showStatus("rmc-today", "আজ মাহফিল", "আলহামদুলিল্লাহ! আজ ৪র্থ ঐতিহাসিক তাফসিরুল কুরআন মাহফিল। আপনাদের সাদর আমন্ত্রণ।");
+              $("rmc-status-symbol").textContent = "☪";
+              return false;
+            }
+
+            if (today > eventDate) {
+              showStatus("rmc-finished", "মাহফিল ইতিমধ্যে শেষ", "আলহামদুলিল্লাহ, আমাদের মাহফিল সম্পন্ন হয়েছে। আয়োজনে সহযোগিতা ও অংশগ্রহণের জন্য সবাইকে আন্তরিক ধন্যবাদ।");
+              $("rmc-status-symbol").textContent = "✦";
+              return false;
+            }
+
+            $("rmc-countdown-view").hidden = false;
+            $("rmc-status").hidden = true;
+            root.classList.remove("rmc-today", "rmc-finished");
+
+            let remaining = target - Date.now();
+            if (remaining < 0) remaining = 0;
+            const days = Math.floor(remaining / 86400000);
+            remaining %= 86400000;
+            const hours = Math.floor(remaining / 3600000);
+            remaining %= 3600000;
+            const minutes = Math.floor(remaining / 60000);
+            const seconds = Math.floor((remaining % 60000) / 1000);
+
+            $("rmc-days").textContent = bn(days);
+            $("rmc-hours").textContent = bn(hours);
+            $("rmc-minutes").textContent = bn(minutes);
+            $("rmc-seconds").textContent = bn(seconds);
+            return true;
+          }
+
+          updateCountdown();
+          const timer = setInterval(() => {
+            if (!updateCountdown()) clearInterval(timer);
+          }, 1000);
+        })();
+      </script>
 
     </section>
   </main>
