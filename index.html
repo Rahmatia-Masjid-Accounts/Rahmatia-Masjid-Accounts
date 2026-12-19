@@ -30,10 +30,28 @@
     rel="stylesheet">
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 <style>
-  .pdf-download-area { margin: 0 auto 28px; text-align: center; }
-  .pdf-download-btn { min-height: 48px; padding: 12px 22px; font-size: 15px; }
+  .pdf-download-area {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 2;
+    clear: both;
+    width: 100%;
+    margin: 24px auto 28px;
+    padding: 8px 0;
+    text-align: center;
+  }
+  .pdf-download-btn {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 48px;
+    padding: 12px 22px;
+    font-size: 15px;
+  }
   .pdf-download-area p { margin: 8px 0 0; color: #64748b; font-size: 12px; }
   @media (max-width: 560px) {
     .pdf-download-btn { width: 100%; font-size: 13px; }
@@ -592,7 +610,7 @@
     <div class="footer-bottom">© ২০২৬ Rahmatia Masjid Accounts. সর্বস্বত্ব সংরক্ষিত।</div>
   </footer>
 
-  <script type="module" src="app.js?v=19"></script>
+  <script type="module" src="app.js?v=20"></script>
 
 </body>
 </html>
