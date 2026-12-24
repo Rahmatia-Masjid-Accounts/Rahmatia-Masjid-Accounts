@@ -3,6 +3,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import {
   getAuth,
   signInWithEmailAndPassword,
+  sendPasswordResetEmail,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -367,6 +368,57 @@ $("loginForm")?.addEventListener("submit", async event => {
     if (submitButton) {
       submitButton.disabled = false;
       submitButton.textContent = "লগইন করুন";
+    }
+  }
+});
+
+// ========================================
+// 8A. PASSWORD RESET
+// ========================================
+
+$("resetPasswordBtn")?.addEventListener("click", async () => {
+  const email = $("loginEmail")?.value.trim();
+  const errorElement = $("loginError");
+  const resetButton = $("resetPasswordBtn");
+
+  if (errorElement) errorElement.textContent = "";
+
+  if (!email) {
+    if (errorElement) {
+      errorElement.textContent = "পাসওয়ার্ড রিসেটের জন্য আগে আপনার অ্যাডমিন ইমেইল লিখুন।";
+    }
+    $("loginEmail")?.focus();
+    return;
+  }
+
+  if (resetButton) {
+    resetButton.disabled = true;
+    resetButton.textContent = "রিসেট ইমেইল পাঠানো হচ্ছে...";
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    if (errorElement) {
+      errorElement.style.color = "#087448";
+      errorElement.textContent = "পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইনবক্স ও স্প্যাম ফোল্ডার দেখুন।";
+    }
+  } catch (error) {
+    console.error("PASSWORD RESET ERROR:", error);
+    const messages = {
+      "auth/invalid-email": "সঠিক ইমেইল ঠিকানা লিখুন।",
+      "auth/user-not-found": "এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।",
+      "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।",
+      "auth/network-request-failed": "ইন্টারনেট সংযোগ পরীক্ষা করুন।",
+      "auth/operation-not-allowed": "Firebase Email/Password Authentication চালু নেই।"
+    };
+    if (errorElement) {
+      errorElement.style.color = "#b42332";
+      errorElement.textContent = messages[error.code] || "রিসেট ইমেইল পাঠানো যায়নি: " + (error.code || error.message);
+    }
+  } finally {
+    if (resetButton) {
+      resetButton.disabled = false;
+      resetButton.textContent = "পাসওয়ার্ড রিসেট করুন";
     }
   }
 });
